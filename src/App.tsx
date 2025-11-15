@@ -1,26 +1,63 @@
-import React from 'react';
-import logo from './logo.svg';
-import './App.css';
+import './App.css'
+import Cal from './component/Cal'
+import { useState } from 'react'
 
 function App() {
+  const [selectedDate, setSelectedDate] = useState(new Date());
+
+  const handleTodayClick = () => {
+    setSelectedDate(new Date());
+  };
+
+  const handleNextMonth = () => {
+    const nextMonth = new Date(selectedDate);
+    nextMonth.setMonth(nextMonth.getMonth() + 1);
+    setSelectedDate(nextMonth);
+  };
+
+  const handlePrevMonth = () => {
+    const prevMonth = new Date(selectedDate);
+    prevMonth.setMonth(prevMonth.getMonth() - 1);
+    setSelectedDate(prevMonth);
+  };
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.tsx</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
+    <div className="min-h-screen  bg-gray-100 flex flex-col items-center justify-center p-8">
+      <h1 className="text-3xl font-bold text-gray-800 mb-8">Calendar Component Demo</h1>
+      
+      <div className="mb-6 flex gap-4">
+        <button
+          onClick={handlePrevMonth}
+          className="px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600 transition"
         >
-          Learn React
-        </a>
-      </header>
+          Previous Month
+        </button>
+        <button
+          onClick={handleTodayClick}
+          className="px-4 py-2 bg-green-500 text-white rounded hover:bg-green-600 transition"
+        >
+          Today
+        </button>
+        <button
+          onClick={handleNextMonth}
+          className="px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600 transition"
+        >
+          Next Month
+        </button>
+      </div>
+
+      <Cal date={selectedDate} />
+
+      <div className="mt-6 text-gray-600 text-sm">
+        Selected Date: {selectedDate.toLocaleDateString('en-US', { 
+          year: 'numeric', 
+          month: 'long', 
+          day: 'numeric' 
+        })}
+      </div>
     </div>
-  );
+  )
 }
 
-export default App;
+export default App
+
